@@ -1,4 +1,4 @@
-FROM python:3.15.2-slim-trixie
+FROM python:3.16.0a2-slim-trixie
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PYTHONDONTWRITEBYTECODE=1
