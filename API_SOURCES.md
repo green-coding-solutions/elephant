@@ -26,6 +26,14 @@ Base URL: `https://api.electricitymaps.com`
 
 - [Portal](https://portal.electricitymaps.com/): sign-up and API tokens
 
+## WattTime
+
+Base URL: `https://api.watttime.org`
+
+- [API docs](https://docs.watttime.org/): renders with JavaScript, so fetch [the OpenAPI spec](https://docs.watttime.org/openapi.json)
+- [Registration](https://docs.watttime.org/#tag/Authentication/operation/post_username_register_post): `POST /register`, then verify the email before `/login` works
+- [Data plans](https://www.watttime.org/docs-dev/data-plans/): `/v3/historical` and `/v3/forecast` need a subscription, except for `CAISO_NORTH`
+
 ## EnergyCharts
 
 Base URL: `https://api.energy-charts.info`

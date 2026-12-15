@@ -36,6 +36,11 @@ cron:
     #   provider: "entsoe"
     #   api_token: "YOUR TOKEN HERE"
     #   update_interval: 900 # every 15 minutes
+    # - region: "CAISO_NORTH" # WattTime region code. Returns a 0-100 percentile, not gCO2eq/kWh
+    #   provider: "watttime"
+    #   username: "YOUR WATTTIME USERNAME"
+    #   password: "YOUR WATTTIME PASSWORD"
+    #   update_interval: 900 # every 15 minutes
 
 # Logging
 logging:
