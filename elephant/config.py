@@ -17,6 +17,8 @@ class ProviderConfig(BaseModel):
     """Configuration for a carbon intensity provider."""
 
     api_token: Optional[str] = None
+    username: Optional[str] = None
+    password: Optional[str] = None
     resolution: Optional[str] = None
 
 
@@ -32,6 +34,8 @@ class Source(BaseModel):
     region: str
     provider: str
     api_token: Optional[str] = None
+    username: Optional[str] = None
+    password: Optional[str] = None
     resolution: Optional[str] = None
     update_interval: Optional[int] = Field(default=None, ge=1)
     only_get_current: bool = False

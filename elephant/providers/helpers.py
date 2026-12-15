@@ -8,6 +8,7 @@ from .bundesnetzagentur import BundesnetzagenturProvider
 from .bundesnetzagentur_all import BundesnetzagenturProvider as BundesnetzagenturAllProvider
 from .energycharts import EnergyChartsProvider
 from .entsoe import EntsoeProvider
+from .watttime import WattTimeProvider
 from ..config import ProviderConfig, config
 
 logging.basicConfig(level=config.logging.level)
@@ -19,6 +20,7 @@ _PROVIDER_FACTORIES: dict[str, Callable[[ProviderConfig], CarbonIntensityProvide
     "entsoe": EntsoeProvider,
     "bundesnetzagentur": BundesnetzagenturProvider,
     "bundesnetzagentur_all": BundesnetzagenturAllProvider,
+    "watttime": WattTimeProvider,
 }
 
 
@@ -40,7 +42,12 @@ def get_providers() -> dict[str, CarbonIntensityProvider]:
         if not factory:
             raise ValueError(f"Provider '{provider_name}' referenced in cron but no implementation is available.")
 
-        provider_config = ProviderConfig(api_token=source.api_token, resolution=source.resolution)
+        provider_config = ProviderConfig(
+            api_token=source.api_token,
+            username=source.username,
+            password=source.password,
+            resolution=source.resolution,
+        )
         providers[provider_name_reg] = factory(provider_config)
         seen.add(provider_name_reg)
         logger.debug("%s provider initialized", provider_name_reg)

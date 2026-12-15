@@ -38,6 +38,8 @@ For ElectricityMaps: Replace "your-electricitymaps-api-token-here" with your act
 
 For ENTSO-E: Register at the [Transparency Platform](https://transparency.entsoe.eu/), then email transparency@entsoe.eu with "RESTful API access" in the subject and your registered address in the body. Once access is granted, generate a token under "My Account" and add it as `api_token` on an `entsoe` source. Supported regions are `DE`, `FR` and `ES`. ENTSO-E publishes generation per production type, so Elephant derives the carbon intensity from lifecycle emission factors. Imports and exports are not considered.
 
+For WattTime: Register with `POST https://api.watttime.org/register` (see the [docs](https://docs.watttime.org/#tag/Authentication/operation/post_username_register_post)) and verify your email. Add a `watttime` source with `username` and `password`; Elephant logs in and renews the 30 minute token itself. Regions use WattTime codes such as `CAISO_NORTH`. Elephant stores the WattTime signal index, which is free for all regions: a 0-100 percentile of the current marginal emissions rate (MOER) relative to the next 24 hours (0 = cleanest, 100 = dirtiest). It is not a carbon intensity in gCO2eq/kWh, so do not compare it with the other providers. The index has no history or forecast, so history builds up with each cron run.
+
 
 ## Running
 
