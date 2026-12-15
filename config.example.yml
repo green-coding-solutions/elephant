@@ -32,6 +32,11 @@ cron:
     #   resolution: "5_minutes"
     #   update_interval: 3600 # every hour
     #   only_get_current: false
+    # - region: "DE" # must be the zone shown next to the key in the Electricity Maps portal
+    #   provider: "electricitymaps_homeassistant" # free Home Assistant key: latest value for one zone only
+    #   api_token: "YOUR HOME ASSISTANT TOKEN HERE"
+    #   update_interval: 900 # every 15 minutes
+    #   only_get_current: true
     # - region: "FR" # entsoe supports "DE", "FR" and "ES"
     #   provider: "entsoe"
     #   api_token: "YOUR TOKEN HERE"

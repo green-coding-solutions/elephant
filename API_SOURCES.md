@@ -25,6 +25,8 @@ The Zendesk pages can block direct access (HTTP 403). Fetch articles as JSON ins
 Base URL: `https://api.electricitymaps.com`
 
 - [Portal](https://portal.electricitymaps.com/): sign-up and API tokens
+- [Home Assistant key](https://help.electricitymaps.com/en/articles/13160873-how-to-get-an-electricity-maps-api-key-for-home-assistant): free key for one zone that only works on `GET /v5/home-assistant?zone=<zone>`. The help center blocks automated fetches (HTTP 403)
+- [`aioelectricitymaps`](https://github.com/jpbede/aioelectricitymaps): client used by Home Assistant, reference for the `/v5/home-assistant` response and error format
 
 ## EnergyCharts
 

@@ -4,6 +4,7 @@ from typing import Callable
 
 from .base import CarbonIntensityProvider
 from .electricitymaps import ElectricityMapsProvider
+from .electricitymaps_homeassistant import ElectricityMapsHomeAssistantProvider
 from .bundesnetzagentur import BundesnetzagenturProvider
 from .bundesnetzagentur_all import BundesnetzagenturProvider as BundesnetzagenturAllProvider
 from .energycharts import EnergyChartsProvider
@@ -15,6 +16,7 @@ logger = logging.getLogger(__name__)
 
 _PROVIDER_FACTORIES: dict[str, Callable[[ProviderConfig], CarbonIntensityProvider]] = {
     "electricitymaps": ElectricityMapsProvider,
+    "electricitymaps_homeassistant": ElectricityMapsHomeAssistantProvider,
     "energycharts": EnergyChartsProvider,
     "entsoe": EntsoeProvider,
     "bundesnetzagentur": BundesnetzagenturProvider,
