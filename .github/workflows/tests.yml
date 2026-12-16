@@ -29,3 +29,24 @@ jobs:
         run: pytest
       - name: Lint code
         run: pylint --recursive=y elephant/
+
+  # Merges Dependabot PRs once all test jobs above have succeeded
+  auto-merge-dependabot:
+    needs: test
+    # The actor check prevents an auto-merge after somebody else pushed to the Dependabot branch
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge --merge --match-head-commit "$HEAD_SHA" "$PR_URL"
