@@ -10,7 +10,7 @@ pylint>=4.2.0
 
 # Type checking
 mypy>=2.5.0
-types-PyYAML>=6.0.12.20261206
+types-PyYAML>=6.0.12.20261220
 
 # Code formatting
 black>=26.12.0
