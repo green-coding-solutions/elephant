@@ -3,4 +3,4 @@ uvicorn==0.56.0
 psycopg==3.3.10
 psycopg-pool==3.3.4
 requests==2.34.2
-PyYAML==6.0.4
+PyYAML==6.0.5
